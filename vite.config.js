@@ -1,10 +1,11 @@
-import {existsSync, readdirSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 
 const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
+export const weddingVariantsManifest = fileURLToPath(new URL('./src/data/wedding-variants.json', import.meta.url));
 const imageExtension = /\.(webp|avif|jpe?g|png)$/i;
 const groups = {
   'wedding-editorial': [
@@ -26,14 +27,21 @@ const groups = {
 function publicImages(directory, url) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
+    const file = join(directory, entry.name);
     const path = `${url}/${encodeURIComponent(entry.name)}`;
-    if (entry.isDirectory()) return publicImages(join(directory, entry.name), path);
+    if (entry.isDirectory()) return publicImages(file, path);
     const match = entry.name.match(imageExtension);
     return entry.isFile() && match ? [{
-      path, name: entry.name, stem: entry.name.slice(0, match.index).toLowerCase(),
+      file, path, name: entry.name, stem: entry.name.slice(0, match.index).toLowerCase(),
       format: match[1].toLowerCase(),
     }] : [];
   });
+}
+
+export function weddingOriginals() {
+  const names = new Set(Object.values(groups).flat());
+  return publicImages(join(publicDirectory, 'media'), '/media')
+    .filter(image => names.has(image.stem) && /^(jpe?g|png)$/.test(image.format));
 }
 
 function mediaSettings() {
@@ -46,8 +54,17 @@ function mediaSettings() {
     if (!byName.has(image.stem)) byName.set(image.stem, image);
     paths.set(image.path.toLowerCase(), image.path);
   }
+  const variants = existsSync(weddingVariantsManifest)
+    ? JSON.parse(readFileSync(weddingVariantsManifest, 'utf8'))
+    : {};
   const weddingPhotos = Object.fromEntries(Object.entries(groups).map(([project, names]) => [
     project, names.flatMap((name, index) => {
+      const alt = `Wedding photograph ${index + 1}`;
+      const optimized = variants[name];
+      if (optimized && paths.has(optimized.src.toLowerCase())) {
+        const sizes = optimized.sizes.filter(size => paths.has(size.src.toLowerCase()));
+        return [{...optimized, alt, sizes}];
+      }
       const image = byName.get(name);
       if (!image) return [];
       const base = image.path.slice(0, image.path.lastIndexOf('.')).toLowerCase();
@@ -55,7 +72,7 @@ function mediaSettings() {
         const src = paths.get(`${base}-${width}.${image.format}`);
         return src ? [{src, width}] : [];
       });
-      return [{src: image.path, source: image.name, sizes, alt: `Wedding photograph ${index + 1}`}];
+      return [{src: image.path, source: image.name, sizes, alt}];
     }),
   ]));
   const certificate = images.find(image =>

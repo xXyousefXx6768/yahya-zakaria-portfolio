@@ -13,26 +13,25 @@ const catalogPath = join(root, 'public', 'api', 'videos.json');
 const photoFormat = /\.(jpe?g|png|webp)$/i;
 const videoFormat = /\.(mp4|mov|m4v|webm)$/i;
 const videoCategories = new Set(['weddings', 'food', 'commercial', 'corporate']);
-const {values: options} = parseArgs({options: {
-  bridal: {type: 'string'}, videos: {type: 'string'}, category: {type: 'string', default: 'commercial'},
-  help: {type: 'boolean'},
-}});
 
-if (options.help) {
-  console.log('npm run media:import -- [--bridal <photo folder>] [--videos <video folder>] [--category commercial]');
-  process.exit(0);
-}
-
-function run(command, args) {
-  const result = spawnSync(command, args, {encoding: 'utf8', windowsHide: true});
+function run(command, args, showProgress = false) {
+  const result = spawnSync(command, args, {
+    encoding: 'utf8',
+    windowsHide: true,
+    stdio: ['ignore', showProgress ? 'ignore' : 'pipe', showProgress ? 'inherit' : 'pipe'],
+  });
   if (result.error?.code === 'ENOENT') throw new Error(`${command} is not on PATH. Install FFmpeg and reopen the terminal.`);
   if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error(result.stderr?.trim() || `${command} failed`);
+  if (result.status !== 0) {
+    throw new Error(result.stderr?.trim() || `${command} stopped (${result.signal || result.status}). See the preceding output.`);
+  }
   return result.stdout;
 }
 
-function ffmpeg(args) {
-  return run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-nostdin', '-y', '-filter_threads', '2', ...args]);
+function ffmpeg(args, showProgress = false) {
+  const progress = showProgress ? ['-stats', '-stats_period', '1'] : [];
+  return run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-nostdin', '-y', '-filter_threads', '2',
+    ...progress, ...args], showProgress);
 }
 
 function probe(file) {
@@ -59,7 +58,7 @@ function listFiles(folder, format) {
   return names;
 }
 
-function imageSet({input, directory, name, stage, at}) {
+export function imageSet({input, directory, name, stage, at}) {
   const seek = at === undefined ? [] : ['-ss', String(at)];
   function makeImage(suffix, filter, quality) {
     const filename = `${name}${suffix}.webp`;
@@ -80,29 +79,36 @@ function imageSet({input, directory, name, stage, at}) {
   return {src: original.src, width: original.width, height: original.height, sizes, placeholder};
 }
 
-function prepareVideo(file, stage, existing) {
+function prepareVideo(file, stage, existing, category) {
   const source = basename(file);
   const stem = slug(source);
   const output = join(stage, 'videos', `${stem}.mp4`);
   const scale = "scale=w='min(if(gt(iw,ih),1280,720),iw)':h='min(if(gt(iw,ih),720,1280),ih)':force_original_aspect_ratio=decrease:force_divisible_by=2";
   ffmpeg(['-i', file, '-map', '0:v:0', '-map', '0:a:0?', '-vf', scale, '-c:v', 'libx264', '-preset', 'fast',
-    '-crf', '24', '-pix_fmt', 'yuv420p', '-threads', '2', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', output]);
+    '-crf', '24', '-pix_fmt', 'yuv420p', '-threads', '2', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', output], true);
+  console.log(`  Creating poster for ${source}…`);
   const {width, height, duration} = probe(output);
   const cover = imageSet({input: output, directory: 'posters', name: stem, stage, at: Math.min(1, duration / 5)});
   return {
-    id: stem, title: source.slice(0, -extname(source).length), category: options.category,
+    id: stem, title: source.slice(0, -extname(source).length), category,
     alt: `Preview frame from ${source}`, ...existing, source,
     src: `/media/videos/${stem}.mp4`, poster: cover.src, width, height, sizes: cover.sizes, placeholder: cover.placeholder,
   };
 }
 
-function importMedia() {
+function importMedia(options) {
   if (!options.bridal && !options.videos) throw new Error('Specify --bridal, --videos, or both. Run npm run media:import -- --help.');
   if (!videoCategories.has(options.category)) throw new Error('Choose weddings, food, commercial, or corporate with --category.');
   const bridal = options.bridal ? listFiles(options.bridal, photoFormat) : [];
   const videos = options.videos ? listFiles(options.videos, videoFormat) : [];
   const lockPath = `${catalogPath}.import-lock`;
-  const lock = openSync(lockPath, 'wx');
+  let lock;
+  try {
+    lock = openSync(lockPath, 'wx');
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    throw new Error('An import may already be running. If it was interrupted and has stopped, delete public/api/videos.json.import-lock before retrying.');
+  }
   let stage;
   const pendingCatalog = `${catalogPath}.${process.pid}.tmp`;
 
@@ -111,24 +117,30 @@ function importMedia() {
     const folders = ['videos', 'posters', 'bridal-home'];
     folders.forEach(folder => mkdirSync(join(stage, folder)));
     const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+    console.log(`Preparing ${bridal.length} bridal photos and ${videos.length} videos…`);
 
     if (bridal.length) {
-      const previews = bridal.map((file, index) => ({
-        ...imageSet({input: resolve(options.bridal, file), directory: 'bridal-home', name: slug(file), stage}),
-        source: file, alt: `Bridal collection portrait ${index + 1}`,
-      }));
+      const previews = bridal.map((file, index) => {
+        console.log(`[Photo ${index + 1}/${bridal.length}] ${file}`);
+        return {
+          ...imageSet({input: resolve(options.bridal, file), directory: 'bridal-home', name: slug(file), stage}),
+          source: file, alt: `Bridal collection portrait ${index + 1}`,
+        };
+      });
       catalog.homePreviews = {...catalog.homePreviews, 'bridal-portraits': previews};
     }
 
     const entries = new Map(catalog.videos.map(item => [item.id, item]));
-    for (const file of videos) {
+    for (const [index, file] of videos.entries()) {
+      console.log(`[Video ${index + 1}/${videos.length}] ${file}`);
       const id = slug(file);
       const existing = catalog.videos.find(item => item.source?.toLowerCase() === file.toLowerCase());
       if (!existing && entries.has(id)) throw new Error(`The video ID ${id} is already used. Rename ${file}.`);
-      const entry = prepareVideo(resolve(options.videos, file), stage, existing);
+      const entry = prepareVideo(resolve(options.videos, file), stage, existing, options.category);
       entries.set(entry.id, entry);
     }
     catalog.videos = [...entries.values()];
+    console.log('Saving media and updating the catalog…');
 
     for (const folder of folders) {
       const target = join(root, 'public', 'media', folder);
@@ -146,9 +158,16 @@ function importMedia() {
   }
 }
 
-try {
-  importMedia();
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const {values: options} = parseArgs({options: {
+      bridal: {type: 'string'}, videos: {type: 'string'}, category: {type: 'string', default: 'commercial'},
+      help: {type: 'boolean'},
+    }});
+    if (options.help) console.log('npm run media:import -- [--bridal <photo folder>] [--videos <video folder>] [--category commercial]');
+    else importMedia(options);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
