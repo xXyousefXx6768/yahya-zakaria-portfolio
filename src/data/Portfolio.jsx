@@ -1,5 +1,6 @@
 import React, {createContext, useContext, useEffect, useMemo, useState} from 'react';
 import {categories, photoProjects} from './projects';
+import assets from './assets.json';
 
 const PortfolioContext = createContext(null);
 const endpoint = import.meta.env.VITE_MEDIA_API_URL || import.meta.env.VITE_VIDEO_API_URL || '/api/videos.json';
@@ -27,7 +28,33 @@ function preparePhotos(items, title) {
     kind: 'photo', device: image.device || 'pending',
   })) : [];
 }
- 
+
+const photosByPath = new Map(Object.values(assets).map(photo => [photo.src, photo]));
+
+function photoName(item) {
+  return (item.source || item.src || '').split(/[?#]/, 1)[0].split('/').pop()
+    .replace(/\.(webp|avif|jpe?g|png)$/i, '').toLowerCase();
+}
+
+function withWeddingPhotos(project) {
+  const incoming = __LOCAL_WEDDING_PHOTOS__[project.id];
+  if (!incoming?.length) return project;
+
+  const existing = new Set(project.media.map(photoName));
+  const photos = incoming.filter(photo => !existing.has(photoName(photo))).map(photo => ({
+    ...photo, ...photosByPath.get(photo.src), alt: photo.alt,
+  }));
+  if (!photos.length) return project;
+
+  return {
+    ...project,
+    homePreview: project.homePreview || project.media.slice(0, 3),
+    media: [...project.media, ...preparePhotos(photos, project.title)],
+  };
+}
+
+const initialPhotos = photoProjects.map(withWeddingPhotos);
+
 function resolveCategory(value) {
   return supportedCategories.has(value) ? value : 'commercial';
 }
@@ -67,7 +94,7 @@ function catalogOf(data) {
       }],
     }];
   });
-  return {films, photos: Array.from(verified.values()), loading: false, failed: false};
+  return {films, photos: Array.from(verified.values(), withWeddingPhotos), loading: false, failed: false};
 }
 
 function loadCatalog() {
@@ -84,13 +111,13 @@ function loadCatalog() {
 if (typeof window !== 'undefined') loadCatalog().catch(() => {});
 
 export function PortfolioProvider({children}) {
-  const [catalog, setCatalog] = useState({films: [], photos: photoProjects, loading: true, failed: false});
+  const [catalog, setCatalog] = useState({films: [], photos: initialPhotos, loading: true, failed: false});
   useEffect(() => {
     let mounted = true;
     loadCatalog().then(result => {
       if (mounted) setCatalog(result);
     }).catch(() => {
-      if (mounted) setCatalog({films: [], photos: photoProjects, loading: false, failed: true});
+      if (mounted) setCatalog({films: [], photos: initialPhotos, loading: false, failed: true});
     });
     return () => { mounted = false; };
   }, []);

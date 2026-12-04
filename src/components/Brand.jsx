@@ -1,10 +1,11 @@
 import React, {useId, useLayoutEffect, useRef} from 'react';
 import gsap from 'gsap';
 
+const zPath = 'M76 55H106V62L83 87H106V95H71V88L94 63H76Z';
 const strokes = [
   'M17 21H38L60 45 82 21H105L66 64V95',
   'M17 21L54 64V95H66',
-  'M76 55H105L83 80H105V95H71V83L95 55',
+  zPath,
   'M15 44V99H39M105 104H51',
 ];
 
@@ -14,7 +15,7 @@ function Mark() {
     <defs><clipPath id={clip}><rect className="mark-shutter" width="120" height="120"/></clipPath></defs>
     <g className="mark-plate" clipPath={`url(#${clip})`}>
       <path d="M15 21h23l22 24 22-24h23L66 64v31H54V64L15 21Z" fill="#f4f6f8"/>
-      <path d="M76 55h29L83 80h22v15H71V83l24-28H76Z" fill="#939da8"/>
+      <path d={zPath} fill="#aab4be"/>
       <path d="M15 44v55h24M105 104H51" stroke="#e7ebf0" strokeWidth="2" strokeLinecap="square"/>
     </g>
     <g className="mark-trace" stroke="#dbe1e7" strokeWidth="1.2" strokeLinejoin="miter">
