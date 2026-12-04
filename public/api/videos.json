@@ -1,0 +1,418 @@
+{
+  "videos": [
+    {
+      "id": "marbello",
+      "title": "Marbello",
+      "category": "food",
+      "description": "Food, atmosphere and detail in a short-form restaurant film.",
+      "source": "IMG_9131.MP4",
+      "src": "/media/videos/img_9131.mp4",
+      "alt": "Restaurant table with pasta and drinks",
+      "device": "camera",
+      "poster": "/media/posters/img_9131.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9131-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoJABAAA4BcJbACdAD0XzBKcK8gAMs5TKRCxQmCGOSjxF1xnjdg/dect4YXXTGz3GE8Xa7xXsm70uTbA7vGmrIqaq5eCixfj60G5F7L60bkH2zixWEXEJuGKYQKIJ9AAAA="
+    },
+    {
+      "id": "boss-metal",
+      "title": "BOSS METAL",
+      "category": "corporate",
+      "description": "A corporate presentation with a direct-to-camera format.",
+      "source": "IMG_9129.MP4",
+      "src": "/media/videos/img_9129.mp4",
+      "alt": "Presenter seated in a warm studio",
+      "device": "camera",
+      "poster": "/media/posters/img_9129.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9129-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoJABAAA4BcJaACdAD0MWzcsAD+5GcA1vI2bzLSJ/pQWX9jL1G1vXAQdX7UQpZDJ85Vcj1xxVY/TX2paUngvI/2J+y4hruAAAA="
+    },
+    {
+      "id": "abu-el-kheir",
+      "title": "Abu El Kheir",
+      "category": "food",
+      "description": "Restaurant presentation and grill footage.",
+      "source": "IMG_9136.MP4",
+      "src": "/media/videos/img_9136.mp4",
+      "alt": "Food cooking over a grill",
+      "device": "camera",
+      "poster": "/media/posters/img_9136.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9136-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoJABAAA4BcJYgAAt0Aw6yHCJYAAP7qHlYzmghKcwOa240mTgMVbeyL4licKWzRwgGupk0ZYBu7wEhbZFltPivf4hw7OJ3JRRLF9gAA"
+    },
+    {
+      "id": "food-showcase",
+      "title": "Food Showcase",
+      "category": "food",
+      "description": "A short selection of food and beverage details.",
+      "source": "IMG_9132.MP4",
+      "src": "/media/videos/img_9132.mp4",
+      "alt": "Food showcase reel still",
+      "device": "camera",
+      "poster": "/media/posters/img_9132.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9132-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAQCdASoJABAAA4BcJbACdEf/gbTGngAA/vQ4kUb+eokkUKXd/yn8+d5Fz/0Hzbk/s80zKZfb8maJ5KnSpmzTEjZC0/rHzgB0KeZPB1IJwGOfTLSgm9ESGM3dfxzXc8vQ8XMykb1WdEUsdwAAAA=="
+    },
+    {
+      "id": "marbello-creative",
+      "title": "Marbello — Creative Reel",
+      "category": "food",
+      "description": "A short creative food presentation.",
+      "source": "IMG_9133.MP4",
+      "src": "/media/videos/img_9133.mp4",
+      "alt": "Creative restaurant reel still",
+      "device": "camera",
+      "poster": "/media/posters/img_9133.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9133-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQAgCdASoJABAAA4BcJbACdAD0Y3DosRZAAP7NCkI5lOWBEzr0v1WmIsvIY+MPeRXq3L86ERD6jefFp40a/izd4lhlxneamGeJnxSYItp6blzGxy2bVGPmeweN35oxkVtKV5tSfp2E1OWYYAA="
+    },
+    {
+      "id": "cordon-bleu",
+      "title": "Cordon Bleu",
+      "category": "food",
+      "description": "A short film focused on one dish.",
+      "source": "IMG_9134.MP4",
+      "src": "/media/videos/img_9134.mp4",
+      "alt": "Cordon bleu food reel still",
+      "device": "camera",
+      "poster": "/media/posters/img_9134.webp",
+      "width": 540,
+      "height": 960,
+      "sizes": [
+        {
+          "src": "/media/posters/img_9134-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoJABAAA4BcJZgCdEf/geF6yYAAAPY8IabPF8Ua2Rf0epmDzDrZ0Qy/ztzZjuZtMzgw4YTOmIwddViitWX0EoSAoxni6FLwZ2SrkJA4yrL4haBn+E+ETSetunEGAAAA"
+    },
+    {
+      "id": "img-8391",
+      "title": "Studio Portrait",
+      "category": "commercial",
+      "alt": "A woman seated in a rocking chair in a warmly lit studio",
+      "source": "IMG_8391.MP4",
+      "src": "/media/videos/img-8391.mp4",
+      "poster": "/media/posters/img-8391.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-8391-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoJABAAA4BaJbACdADbG6HIEAD2MEkbYxPlXn9COmBP9I6ezqlJv1RERrlaEIsmIqEgY0dceLcCWqrdVVQDWUn7bd+qbqSwAAA=",
+      "description": "A warm studio portrait with a brick backdrop and practical lighting."
+    },
+    {
+      "id": "img-9090",
+      "title": "Dessert & Coffee",
+      "category": "food",
+      "alt": "Coffee poured into a glass beside a slice of dessert",
+      "source": "IMG_9090.MP4",
+      "src": "/media/videos/img-9090.mp4",
+      "poster": "/media/posters/img-9090.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9090-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoJABAAA4BaJZgCdAEWPB167s3oAP37MWO4hHP4HzrwTdF6bbXn9FglaaDhd0Lqtc0W0JR335hi58Htmdc3XyG5I6UuQWUgfjAAAA==",
+      "description": "A short dessert and coffee reel."
+    },
+    {
+      "id": "img-0995",
+      "title": "IMG_0995",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_0995.MOV",
+      "source": "IMG_0995.MOV",
+      "src": "/media/videos/img-0995.mp4",
+      "poster": "/media/posters/img-0995.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-0995-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoJABAAA4BaJQBOgB6Ml8wz2MsAAP71ufLnXEW0w6Os8pNk9tbOs5gqkzmvZcQ1EhHoJOttrQViYk8IjtdSAA=="
+    },
+    {
+      "id": "img-7741",
+      "title": "IMG_7741",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_7741.MP4",
+      "source": "IMG_7741.MP4",
+      "src": "/media/videos/img-7741.mp4",
+      "poster": "/media/posters/img-7741.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-7741-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoJABAAA4BaJbACdAEOlrxsXoAA/uld8R6mzfVGzd8J8/65aYMxbLo3YWT4IncqD9IN+vsb2ActFIiir/OsOez2qm89kl31oEgAAA=="
+    },
+    {
+      "id": "img-9085",
+      "title": "IMG_9085",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9085.MP4",
+      "source": "IMG_9085.MP4",
+      "src": "/media/videos/img-9085.mp4",
+      "poster": "/media/posters/img-9085.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9085-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoJABAAA4BaJYgCdAEf2f/px3oA/umaFAT1vHVz0V8FO9L4aS7mpeIKDQInYWP7V9JRbYQ8yza7ZEMaunJJylzt/a3qeOiHef4v+EDaKAAAAA=="
+    },
+    {
+      "id": "img-9087",
+      "title": "IMG_9087",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9087.MP4",
+      "source": "IMG_9087.MP4",
+      "src": "/media/videos/img-9087.mp4",
+      "poster": "/media/posters/img-9087.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9087-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoJABAAA4BaJQBOgCFsMrNZ3wAA/knowhIZjxz7pF6qr4a6g2TzNKEpPUEjoYgGSaXJjqC+nEfuBmoyocWT45uPtcT53RCYAFfRAAAA"
+    },
+    {
+      "id": "img-9088",
+      "title": "IMG_9088",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9088.MP4",
+      "source": "IMG_9088.MP4",
+      "src": "/media/videos/img-9088.mp4",
+      "poster": "/media/posters/img-9088.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9088-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoJABAAA4BaJZACdADdLOwKdmAAAP7syVEm6v1gmXIr7jQxMWALDg9vMt+CHTVJTjbgiBg7pC/gFX/4mwIdhX19WUTwYJDP6XAlrnlmAAA="
+    },
+    {
+      "id": "img-9089",
+      "title": "IMG_9089",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9089.MP4",
+      "source": "IMG_9089.MP4",
+      "src": "/media/videos/img-9089.mp4",
+      "poster": "/media/posters/img-9089.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9089-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAgCdASoJABAAA4BaJagC7AEf/+lOKlUugAD+9HaSJIqGPPA/lZ03rHx9Y0UAmGKDc2m44AA="
+    },
+    {
+      "id": "img-9091",
+      "title": "IMG_9091",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9091.MP4",
+      "source": "IMG_9091.MP4",
+      "src": "/media/videos/img-9091.mp4",
+      "poster": "/media/posters/img-9091.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9091-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoJABAAA4BaJagCdAEfaUahAAD+9eRYLiNrXu9BOup15CLmM3KSw8D+5tI+iNJ+zEwCMAW9J6v+jfQUqrsqDDW7ExTsEe3in5eFRajmCAA="
+    },
+    {
+      "id": "img-9092",
+      "title": "IMG_9092",
+      "category": "commercial",
+      "alt": "Preview frame from IMG_9092.MP4",
+      "source": "IMG_9092.MP4",
+      "src": "/media/videos/img-9092.mp4",
+      "poster": "/media/posters/img-9092.webp",
+      "width": 720,
+      "height": 1280,
+      "sizes": [
+        {
+          "src": "/media/posters/img-9092-480.webp",
+          "width": 480
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoJABAAA4BaJaACdAD0Y3VCV3AAAP7xua0PytWU3bfPoPYQkL1AhoQfS/l5/keTSqZevIITZx7t7gzGSIaug5rnz+lIhSsIyT66foHzVudD3yG5ObgD85YjtzfrmEXxPHgQDAAA"
+    }
+  ],
+  "homePreviews": {
+    "bridal-portraits": [
+      {
+        "src": "/media/bridal-home/2y6a0191.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a0191-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a0191-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoLABAAA4BaJQBOgBu1ktCZgAD+yOHiKmVW5oOnfvKgY2Vc70TkgVFqylwj/sJZa0Hc6s3hYOJhp5UkXYj0d6Pk1lCdDEI1O6pgIoRD8OWk4AAA",
+        "source": "2Y6A0191.JPG",
+        "alt": "Bridal collection portrait 1"
+      },
+      {
+        "src": "/media/bridal-home/2y6a0253.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a0253-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a0253-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoLABAAA4BaJZwAAlvOzh3uAAD+4pkGkv0UMyyzHA0ZoNb8+f69bzD0AGhpQcB6wPkJDShykbxtknq68k0Uhf40T5KWsBJZ/vYeQAAA",
+        "source": "2Y6A0253.JPG",
+        "alt": "Bridal collection portrait 2"
+      },
+      {
+        "src": "/media/bridal-home/2y6a0591.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a0591-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a0591-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoLABAAA4BaJZACdAEfhq/K0CLsAP71BLnxTB3TmFsSSmoTKEuWpO9JThz7FXRQ2Ss82kWlps8DDkAQxeUXp7IdBOuKwlg7kUcAAA==",
+        "source": "2Y6A0591.JPG",
+        "alt": "Bridal collection portrait 3"
+      },
+      {
+        "src": "/media/bridal-home/2y6a0608.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a0608-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a0608-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoLABAAA4BaJaQAAwBVCT1Wdl1QAP6RDs9/rHaBqoDRbNG9R+0jZeSFA/LzrvhRNsDYsLU71y3Uujf7OAowExgP70QAAA==",
+        "source": "2Y6A0608.JPG",
+        "alt": "Bridal collection portrait 4"
+      },
+      {
+        "src": "/media/bridal-home/2y6a1323-2.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a1323-2-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a1323-2-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoLABAAA4BaJaQAAuddTEdEAAD+93Ombk8HUL7EN/XGQPWu57/hec+PoERKXAAA",
+        "source": "2Y6A1323-2.JPG",
+        "alt": "Bridal collection portrait 5"
+      },
+      {
+        "src": "/media/bridal-home/2y6a2094.webp",
+        "width": 1281,
+        "height": 1920,
+        "sizes": [
+          {
+            "src": "/media/bridal-home/2y6a2094-480.webp",
+            "width": 480
+          },
+          {
+            "src": "/media/bridal-home/2y6a2094-960.webp",
+            "width": 960
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoLABAAA4BaJZwAAt0GXT7IWxHcAP7zdPRN/iXPIeEtfiKYVXdfYaSx9aaM9emLzYdt9lBZNkcZyJ/k2ml9f0JF0fh/jGlSY8jMoT1pSA39CpX0kEIAAA==",
+        "source": "2Y6A2094.JPG",
+        "alt": "Bridal collection portrait 6"
+      }
+    ]
+  }
+}
